@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Lee Jurn Qi</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        //Sets the theme before the page is drawn so it never flashes white first
+        (function () {
+            const saved = localStorage.getItem("theme"); //whatever they picked last time
+            const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; //their choice, or their device setting if they have never picked
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">JQ Portfolio</a>
+            <div class="nav-right">
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="about.html">About Me</a></li>
+                </ul>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <h1 class="typewriter"><span>My Projects</span></h1>
+        <p>A showcase of my work and learning</p>
+    </section>
+
+    <main>
+        <div class="filter-buttons">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="web">Web</button>
+            <button class="filter-button" type="button" data-filter="cv">Computer Vision</button>
+            <button class="filter-button" type="button" data-filter="nlp">NLP</button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 - Active -->
+            <div class="project-card" data-category="web">
+                <div class="project-image">
+                    <img src="./DemoCodes.png" alt="HTML/CSS Project">
+                </div>
+                <div class="project-content">
+                    <span class="project-type">Web Development</span>
+                    <h3>HTML/CSS Portfolio Project</h3>
+                    <p>A simple and personal portfolio website built using HTML and CSS </p>
+                    <a href="projectportfolio.html" class="project-link">View Project →</a>
+                </div>
+            </div>
+
+            <!-- Project 2 - Computer Vision -->
+            <div class="project-card" data-category="cv">
+                <div class="project-banner">Computer Vision</div>
+                <div class="project-content">
+                    <span class="project-type">Computer Vision</span>
+                    <h3>Image Classification Researcher's Playground</h3>
+                    <p>An image classification project where I went past the baseline CNN we did in class and tested
+                        different ways of pushing the accuracy up and the overfitting down. Batch Normalization gave me
+                        the biggest jump, from 0.79 to 0.89, because normalising a layer's output before passing it on
+                        keeps the training a lot more stable. Ensembling two differently trained models got me to 0.90.
+                        Transfer learning with MobileNetV2 was the one that did not work, it only reached 0.60, and
+                        working out why (small dataset, 128x128 images instead of 224x224, and a base model I never
+                        properly tuned) taught me more than the ones that worked.</p>
+                    <div class="project-techs">
+                        <span class="project-tech">Batch Normalization</span>
+                        <span class="project-tech">Data Augmentation</span>
+                        <span class="project-tech">Ensembling</span>
+                        <span class="project-tech">MobileNetV2</span>
+                        <span class="project-tech">Random Erasing</span>
+                    </div>
+                    <a href="https://github.com/phiffles/ITE-Things/blob/main/CVE_Project_Git.ipynb"
+                        class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Project 3 - Natural Language Processing -->
+            <div class="project-card" data-category="nlp">
+                <div class="project-banner">Natural Language Processing</div>
+                <div class="project-content">
+                    <span class="project-type">Natural Language Processing</span>
+                    <h3>Emotion Classification From Text</h3>
+                    <p>A project on working out the emotion behind a sentence. I swapped TF-IDF for pretrained GloVe
+                        embeddings so the model looks at what words actually mean instead of just how often they show
+                        up, which took my accuracy from around 0.81 to 0.90. On top of that I added a Bidirectional LSTM
+                        so the model reads the sentence in both directions, which is what finally let it tell "I am
+                        happy" apart from "I am not happy". Early stopping and dropout were there to stop it from
+                        memorising the training data instead of learning from it.</p>
+                    <div class="project-techs">
+                        <span class="project-tech">GloVe Embeddings</span>
+                        <span class="project-tech">Bidirectional LSTM</span>
+                        <span class="project-tech">Early Stopping</span>
+                        <span class="project-tech">Dropout</span>
+                    </div>
+                    <a href="https://github.com/phiffles/ITE-Things/blob/main/NLPE_Project_Git.ipynb"
+                        class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Project 4 - Pending -->
+            <div class="project-card pending" data-category="other">
+                <div class="project-image">
+                    <img src="./WorkInProgress.png" alt="Web App Project">
+                    <div class="pending-badge">Pending Updates</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-type">Work Project</span>
+                    <h3>Pending Updates</h3>
+                    <p>Pending Updates</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year">2026</span> LeeJurnQi. All rights reserved.</p>
+        <p>Connect with me: <a href="mailto:jq.jurnqi@gmail.com">jq.jurnqi@gmail.com</a></p>
+    </footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+    <script src="script.js"></script>
+</body>
+
+</html>

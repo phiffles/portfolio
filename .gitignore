@@ -1,0 +1,8 @@
+# Junk files that Windows and mac drop into folders
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor settings, these are mine and dont belong in the repo
+.vscode/
+.idea/

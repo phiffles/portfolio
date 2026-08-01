@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML/CSS Portfolio Project - Lee Jurn Qi</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        //Sets the theme before the page is drawn so it never flashes white first
+        (function () {
+            const saved = localStorage.getItem("theme"); //whatever they picked last time
+            const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; //their choice, or their device setting if they have never picked
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">JQ Portfolio</a>
+            <div class="nav-right">
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="about.html">About Me</a></li>
+                </ul>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <h1>HTML/CSS Portfolio Project</h1>
+        <p>Web Development Project</p>
+    </section>
+
+    <main>
+        <div class="project-detail">
+            <div class="project-main-image">
+                <img src="./DemoCodes.png" alt="HTML/CSS Project">
+            </div>
+
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p>This is my personal portfolio website, built from scratch using HTML and external CSS. This project
+                    demonstrates my understanding of web development essentials as well as my out of class learnings.
+                </p>
+
+                <h2>What I'm Currently Working On</h2>
+                <ul class="status-list">
+                    <li>✅ Created the home page with hero section and about me content</li>
+                    <li>✅ Built a projects showcase page with multiple project cards</li>
+                    <li>✅ Designed responsive navigation bar with fixed positioning</li>
+                    <li>✅ Made an external Css stylesheet for my webpages</li>
+                    <li>✅ Built an about me page with my skills and background</li>
+                    <li>✅ Adding more project details and descriptions</li>
+                    <li>✅ Creating additional interactive elements</li>
+                </ul>
+
+                <h2>Tools Used</h2>
+                <div class="tech-tags">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">Javascript</span>
+                </div>
+
+                <h2>Key Features</h2>
+                <ul class="features-list">
+                    <li><strong>Clean Navigation:</strong> Fixed header with smooth navigation between pages.</li>
+                    <li><strong>Modern UI:</strong> Gradient backgrounds, hover effects, and card-based layouts.</li>
+                    <li><strong>Organized Code:</strong> External css stylesheet with commented codes.</li>
+                    <li><strong>Professional Layout:</strong> Grid-based project showcase and skills sections.</li>
+                </ul>
+
+                <h2>Learning Outcomes</h2>
+                <p>Through this project, I've gained hands on experience with:</p>
+                <ul class="features-list">
+                    <li>Well-formed HTML structure and proper document organization</li>
+                    <li>CSS styling techniques including flexbox and grid layouts</li>
+                    <li>Creating responsive designs that adapt to different screen sizes</li>
+                    <li>Implementing hover effects and transitions for better user experience</li>
+                    <li>Managing external stylesheets and maintaining clean code structure</li>
+                    <li>Basic Javascripting with VSCode.</li>
+                </ul>
+
+                <div class="project-links">
+                    <a href="projects.html" class="back-button">← Back to Projects</a>
+                    <a href="about.html" class="back-button">About Me → </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year">2026</span> LeeJurnQi. All rights reserved.</p>
+        <p>Connect with me: <a href="mailto:jq.jurnqi@gmail.com">jq.jurnqi@gmail.com</a></p>
+    </footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+    <script src="script.js"></script>
+</body>
+
+</html>

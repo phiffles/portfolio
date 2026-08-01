@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Lee Jurn Qi</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        //Sets the theme before the page is drawn so it never flashes white first
+        (function () {
+            const saved = localStorage.getItem("theme"); //whatever they picked last time
+            const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; //their choice, or their device setting if they have never picked
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">JQ Portfolio</a>
+            <div class="nav-right">
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html" class="active">About Me</a></li>
+                </ul>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <h1 class="typewriter"><span>About Me</span></h1>
+        <p>My background, skills and where to find me</p>
+    </section>
+
+    <main>
+        <div class="about-container">
+
+            <!-- Summary -->
+            <div class="about-section">
+                <h2>Summary</h2>
+                <p class="about-intro">I'm a student currently studying AI Applications at ITE College Central. Most of
+                    what I do sits between two things I like: building websites by hand with HTML and CSS, and learning
+                    more about machine learning models to see what actually makes them better. I read up on neural
+                    networks
+                    in my free time and I would rather understand why something works then using it.</p>
+                <p class="about-intro">The projects on this site are mostly me testing things past what was asked for
+                    in class, including the ones that did not work.</p>
+            </div>
+
+            <!-- Education -->
+            <div class="about-section">
+                <h2>Education</h2>
+                <div class="resume-item">
+                    <h3>ITE College Central</h3>
+                    <p class="resume-meta">AI Applications</p>
+                    <p>Coursework across computer vision, natural language processing and web development. My deep
+                        learning projects are written up on the projects page.</p>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="about-section">
+                <h2>Skills</h2>
+
+                <div class="skill-group">
+                    <h3>Web Development</h3>
+                    <div class="project-techs">
+                        <span class="project-tech">HTML</span>
+                        <span class="project-tech">CSS</span>
+                        <span class="project-tech">JavaScript</span>
+                        <span class="project-tech">Responsive Design</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Machine Learning</h3>
+                    <div class="project-techs">
+                        <span class="project-tech">Computer Vision</span>
+                        <span class="project-tech">Natural Language Processing</span>
+                        <span class="project-tech">CNNs</span>
+                        <span class="project-tech">Transfer Learning</span>
+                        <span class="project-tech">Word Embeddings</span>
+                        <span class="project-tech">Regularisation</span>
+                        <span class="project-tech">Prompt Engineering</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Tools</h3>
+                    <div class="project-techs">
+                        <span class="project-tech">VS Code</span>
+                        <span class="project-tech">Jupyter Notebook</span>
+                        <span class="project-tech">Git &amp; GitHub</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Soft Skills</h3>
+                    <div class="project-techs">
+                        <span class="project-tech">Flexibility</span>
+                        <span class="project-tech">Teamwork</span>
+                        <span class="project-tech">Communication</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="about-section">
+                <h2>Certifications</h2>
+
+                <div class="resume-item">
+                    <h3>Fundamentals of Deep Learning</h3>
+                    <p class="resume-meta">NVIDIA &middot; Issued 16 July 2026</p>
+                    <p>Building and training deep neural networks, which lines up directly with the computer vision and
+                        NLP work on my projects page.</p>
+                    <figure class="certificate-image">
+                        <a href="./NvidiaCertificate.jpg" target="_blank" rel="noopener"
+                            title="Open the full size certificate">
+                            <img src="./NvidiaCertificate.jpg"
+                                alt="NVIDIA Certificate of Competency for Fundamentals of Deep Learning, awarded to Lee Qi on 16 July 2026">
+                        </a>
+                        <figcaption>Click the certificate to see it full size</figcaption>
+                    </figure>
+                </div>
+
+                <div class="resume-item">
+                    <h3>Artificial Intelligence Fundamentals</h3>
+                    <p class="resume-meta">IBM SkillsBuild &middot; October 2025</p>
+                    <p>The groundwork on how AI systems are built and where they get used, including machine learning
+                        basics and the ethics side of it.</p>
+                    <a href="https://www.credly.com/badges/3260509a-eda0-4afc-8216-1934485b1c2f/public_url"
+                        class="project-link" target="_blank" rel="noopener">View credential →</a>
+                </div>
+
+                <div class="resume-item">
+                    <h3>Introduction to Cybersecurity</h3>
+                    <p class="resume-meta">Cisco &middot; September 2025</p>
+                    <p>Common threats, attacks and vulnerabilities, and the basics of keeping data and networks
+                        protected.</p>
+                    <a href="https://www.credly.com/badges/0246fc75-e297-462c-9c99-c691972c6d15/public_url"
+                        class="project-link" target="_blank" rel="noopener">View credential →</a>
+                </div>
+
+                <div class="resume-item">
+                    <h3>Google Prompting Essentials</h3>
+                    <p class="resume-meta">Google &middot; June 2025</p>
+                    <p>Writing prompts that actually get useful output from AI tools, which is something I use whenever
+                        I am stuck on my own code.</p>
+                    <a href="https://coursera.org/share/6be109cd0c20306319c071e9874f8889" class="project-link"
+                        target="_blank" rel="noopener">View credential →</a>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="about-section">
+                <h2>Experience</h2>
+
+                <div class="resume-item">
+                    <h3>Retail Assistant</h3>
+                    <p class="resume-meta">C.K. Tang Limited &middot; Part-time Cashier, on-site &middot; VivoCity,
+                        Singapore
+                        &middot; December 2025</p>
+                </div>
+
+                <div class="resume-item">
+                    <h3>Retail Assistant</h3>
+                    <p class="resume-meta">ZARA &middot; Part-time, on-site &middot; ION Orchard, Singapore &middot;
+                        November 2025</p>
+                </div>
+
+                <div class="resume-item">
+                    <h3>Retail Sales Assistant</h3>
+                    <p class="resume-meta">Levi Strauss &amp; Co. &middot; Part-time, on-site &middot; Singapore
+                        &middot; November 2024 to January 2025</p>
+                    <ul class="features-list">
+                        <li>Welcomed customers with a friendly demeanor, prioritising exceptional service in a
+                            fast-paced retail environment.</li>
+                        <li>Demonstrated comprehensive product knowledge to provide accurate and helpful advice to
+                            customers.</li>
+                        <li>Successfully managed multiple customer interactions simultaneously, ensuring a high level of
+                            service for all.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Connect -->
+            <div class="about-section">
+                <h2>Connect With Me</h2>
+                <p>The easiest ways to reach me or see what I'm working on.</p>
+                <div class="connect-links">
+                    <a href="https://www.linkedin.com/in/lee-jurn-qi/" class="connect-button" target="_blank"
+                        rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/phiffles" class="connect-button" target="_blank"
+                        rel="noopener">GitHub</a>
+                    <a href="mailto:jq.jurnqi@gmail.com" class="connect-button">Email Me</a>
+                    <button class="connect-button copy-email" id="copy-email" type="button"
+                        data-email="jq.jurnqi@gmail.com">Copy Email</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year">2026</span> LeeJurnQi. All rights reserved.</p>
+        <p>Connect with me: <a href="mailto:jq.jurnqi@gmail.com">jq.jurnqi@gmail.com</a></p>
+    </footer>
+    <!-- The enlarged certificate, hidden until i click the small picture -->
+    <div class="lightbox" id="lightbox" hidden>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+        <img src="" alt="" id="lightbox-img">
+    </div>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+    <script src="script.js"></script>
+</body>
+
+</html>

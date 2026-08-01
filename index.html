@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lee Jurn Qi - Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        //Sets the theme before the page is drawn so it never flashes white first
+        (function () {
+            const saved = localStorage.getItem("theme"); //whatever they picked last time
+            const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; //their choice, or their device setting if they have never picked
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">JQ Portfolio</a>
+            <div class="nav-right">
+                <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html">About Me</a></li>
+                </ul>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="typewriter"><span>Hi, I'm Jurn Qi</span></h1>
+        <p>Occupation: Student</p>
+        <a href="projects.html" class="button">View My Projects</a>
+        <p class="motto" id="rotating-quote">"Motto."</p>
+    </section>
+
+    <main>
+        <div class="bio-section">
+            <h2>About Me</h2>
+            <p>
+                Welcome to my portfolio! I'm currently studying AI Applications at ITE College Central.
+            </p>
+            <p>
+                I research and try out different AI features and read up about neural networks when I'm free.
+            </p>
+        </div>
+
+        <div class="skills">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Web</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>HTML, CSS, JavaScript, Responsive Design</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Machine Learning</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Computer Vision, NLP, CNNs, Transfer Learning</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Tools</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>VS Code, Jupyter, TensorFlow, Git &amp; GitHub</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Soft Skills</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Flexibility, Teamwork, Communication</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year">2026</span> LeeJurnQi. All rights reserved.</p>
+        <p>Connect with me: <a href="mailto:jq.jurnqi@gmail.com">jq.jurnqi@gmail.com</a></p>
+    </footer>
+    <script>
+        const quotes = [
+            '"Eat."',
+            '"Play."',
+            '"Study"',
+            '"Sleep."'
+        ];/*Creates a list that holds 4 items, Eat, Play, Study ,Sleep to display one after another.*/
+
+        let index = 0; /*Sets starting position to 0 meaning (eat) will start first followed by play, study,sleep */
+        const quoteElement = document.getElementById("rotating-quote"); /*Finds rotating-quote (id="rotating-quote")so that the script will know where to execute the code. */
+
+        setInterval(() => { /*Runs the code inside by every few seconds. (2 seconds.) */
+            index = (index + 1) % quotes.length; /*increases everytime the code runs from 1-4 then when it reaches 4 it will repeat itself again*/
+            quoteElement.textContent = quotes[index];/*Updates the paragraph text to show the current quote.*/
+        }, 2000); // changes every 2 seconds
+    </script>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1081 @@
+/* My Colours And Spacing */
+:root {
+    --navy-dark: #141e30;
+    --navy: #243b55;
+    --accent: #3498db;
+    --accent-dark: #2980b9;
+    --bar: #2c3e50;
+    --heading: #2c3e50;
+    --text: #333;
+    --text-soft: #555;
+    --text-light: #666;
+    --bg: #fff;
+    --card: #fff;
+    --surface: #f8f9fa;
+    --line: #e4e7eb;
+    --hero-gradient: linear-gradient(130deg, #141e30 0%, #243b55 100%);
+    --shadow: 0 2px 10px rgba(20, 30, 48, 0.08);
+    --shadow-lifted: 0 8px 24px rgba(20, 30, 48, 0.14);
+    --radius: 10px;
+    --header-height: 72px;
+}
+/*I keep every colour in one place here so if i ever want to change my blue
+i only change it once instead of hunting through the whole file.
+Anywhere below that says var(--accent) is reading the value from up here.
+--bar is the dark bar colour behind my header and footer, and --heading is the
+colour of my headings. They are the same in light mode but they have to move in
+opposite directions in dark mode, which is why they are two separate names.
+*/
+
+/*Dark mode. The javascript puts data-theme="dark" on the <html> tag and then
+every colour below gets swapped for a darker one. Nothing else in the file changes.
+*/
+:root[data-theme="dark"] {
+    --navy: #35527a;
+    --bar: #0d141d;
+    --heading: #e8ecf1;
+    --text: #dce1e8;
+    --text-soft: #b9c2cd;
+    --text-light: #8d99a8;
+    --bg: #121a24;
+    --card: #1a2432;
+    --surface: #1a2432;
+    --line: #2b3746;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --shadow-lifted: 0 8px 24px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;/*Tells the browser to use dark scrollbars and menus to match*/
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Selects all elements on the page
+   Removes the spacing that the browser add
+   makes padding and box sizing easier to work with
+*/
+html {
+    scroll-behavior: smooth;/*Makes jumping down the page glide instead of snapping*/
+}
+
+body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;/*Makes the text look a little cleaner on mac screens*/
+    transition: background-color 0.3s, color 0.3s;/*Makes the switch to dark mode fade instead of snapping*/
+}
+/* uses whatever nice font the device already has (Segoe UI on windows) and falls
+   back to Arial if it has none of them, so i dont have to load a font from the internet
+   adds spacing between the text (easier to read.)
+*/
+img {
+    max-width: 100%;/*Stops any image from ever pushing the page wider than the screen*/
+}
+
+h1, h2, h3 {
+    line-height: 1.25;/*Headings look cramped at the body line height so they get their own*/
+    letter-spacing: -0.02em;/*Pulls the letters in slightly, big text reads better this way*/
+}
+
+/*Shows a clear outline when someone tabs through the page with a keyboard.
+focus-visible means it only shows for keyboard users and not on every mouse click.
+*/
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* Header and Navigation */
+header {
+    background-color: var(--bar);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);/*A hairline along the bottom so the bar has an edge*/
+}
+/* a set height so i can line the pages up underneath it exactly
+stays at the top even if i scroll since its a header
+stretches across the screen (header)
+positions it at the very top (header)
+make sures it is above every other content.
+*/
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+/*flexbox helps to arrange elements inside it by automatically spacing and aligning the content even if the screen size changes.
+helps with the spreading of the items with first item at the start last item at the end and equal space between all items.
+centers the items
+maximum px is 1200 for the container(flexbox)
+centers the nav horizontally automatically
+2 rem spacing on the left and right
+*/
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+/*makes my JQ logo bigger than the normal text
+removes the underline now that the logo is a link that takes me back to my home page
+makes the colour change smoothly when i hover over it
+*/
+.logo:hover {
+    color: var(--accent);
+}
+/*Turns blue when i hover over it so people can tell that it is clickable*/
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+/*makes the items in the list be in a row
+removes the bullet points (unordered list.)
+spacing between each item
+*/
+nav ul a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.4rem 0;
+    position: relative;/*So i can put the underline bar below it*/
+    transition: color 0.3s;
+}
+/*colour change timing : 0.3
+removes underline
+*/
+nav ul a:hover {
+    color: var(--accent);
+}
+/*changes the text colour to blue when i hover over it
+(header: home projects about me)
+*/
+
+/*Draws a little blue bar under the link. It starts flat and grows out
+sideways when i hover, and it stays showing on whichever page i am on.
+*/
+nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);/*Starts squashed down to nothing*/
+    transition: transform 0.3s;
+}
+
+nav ul a:hover::after,
+nav ul a.active::after {
+    transform: scaleX(1);/*Grows out to the full width of the link*/
+}
+
+nav ul a.active {
+    color: var(--accent);/*The page i am currently on stays blue so its easy to tell where i am*/
+}
+
+/*Holds the menu and the dark mode button together on the right hand side,
+so the nav still just has two things in it and space-between keeps working.
+*/
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.theme-toggle {
+    background: none;/*No background, its just the icon sitting on the dark bar*/
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;/*Makes it a circle*/
+    font-size: 1rem;
+    cursor: pointer;/*Shows the hand icon so people know its clickable*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.12);/*Lights up a little when i hover*/
+    border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Hero Section For index.html */
+.hero {
+    background: var(--hero-gradient);
+    color: #fff;
+    text-align: center;
+    padding: 8rem 2rem 5rem;
+    margin-top: var(--header-height);
+}
+/* background colour for hero section in diagonal direction top left to bottom right
+centers all the text
+8 rem at the top 2 rem at the sides and 5 rem at the bottom
+margin-top pushes it down by exactly the height of the header so it doesnt hide underneath it
+*/
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+}
+/*makes the main heading very big 3 times the size*/
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.8);/*Slightly see through white so it sits behind the heading*/
+}
+/* Styles the hero paragraph to be larger and spaced below.*/
+.button {
+    display: inline-block;
+    background-color: #fff;
+    color: var(--navy);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+/* Allows it to sit in line beside other elements while allowing changes to the width height and padding
+border radius rounds the corners
+smooths the animations for movement
+*/
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lifted);
+}
+/*Moves the button up 3 pixels when i hover over it and adds a shadow underneath*/
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem 5rem;
+}
+/*Limits the content to 1200px
+centers the content
+adds spacing around the content
+*/
+.bio-section {
+    max-width: 750px;/*Long lines are hard to read so i cap the paragraph width*/
+    margin-bottom: 3rem;
+}
+
+.bio-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--heading);
+}
+
+.bio-section p {
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    margin-bottom: 1rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--bar);
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center; /*Aligns to the centre of the footer*/
+    padding: 2.5rem 2rem;/*Padding around the text inside the footer*/
+    font-size: 0.95rem;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+footer p:last-child {
+    margin-bottom: 0;/*Stops the last line leaving a gap at the very bottom*/
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Page Hero (for other pages) */
+.page-hero {
+    background: var(--hero-gradient);
+    color: #fff;
+    text-align: center;
+    padding: 6rem 2rem 3.5rem;
+    margin-top: var(--header-height);
+}
+/* background colour for hero section in diagonal direction top left to bottom right
+centers all the text
+6 rem at the top 2 rem at the sides and 3.5 rem at the bottom
+margin-top pushes it down by exactly the height of the header
+*/
+.page-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-hero p {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Filter Buttons On The Projects Page */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;/*Lets the buttons drop onto a second line on a phone*/
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+}
+
+.filter-button {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text-soft);
+    padding: 0.5rem 1.1rem;
+    border-radius: 20px;/*Makes them oval like my other pills*/
+    font-size: 0.9rem;
+    font-family: inherit;/*Buttons dont use the page font unless i tell them to*/
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.filter-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filter-button.active {
+    background-color: var(--navy);/*The category i am looking at gets filled in*/
+    border-color: var(--navy);
+    color: #fff;
+}
+
+.filter-button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+/*similar to grid but instead its minimum of 320px per card*/
+.project-card {
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;/*Stacks the picture and the text, and lets me push the link to the bottom*/
+}
+/*Rounds corner, hides anything that is outside of the card edges, adds a shadow below the card, when i hover the card's shadow becomes darker and will slowly fade. */
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lifted);
+}
+/*moves the card upwards by 5px with a stronger shadow */
+.project-card.pending {
+    opacity: 0.75;
+}
+/*Makes it look faded since there is nothing there yet*/
+.project-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+/*makes it a reference point for any elements positioned inside it
+if it overflows out of the edges it would be hidden.
+*/
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/*Crops image to fill space without any distortion*/
+.pending-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: var(--navy);
+    color: #fff;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+/*Positioned acccording to project-image (position: relative;)
+positions onto the top righht of its container
+adds spacing inside for the text
+rounds edges so it looks like an oval
+makes the text slightly smaller
+bolds the text
+*/
+.project-banner {
+    height: 220px;
+    background: var(--hero-gradient);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+/*A stand in banner for the projects that dont have a screenshot yet.
+Same height as project-image so the cards still line up in the grid
+and the same gradient as my hero section so it matches the rest of the site.
+*/
+.project-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;/*Fills whatever height is left so every card in the row ends up the same height*/
+}
+
+.project-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+}
+/*Holds the little technique pills and lets them wrap onto the next line when there is no space*/
+.project-tech {
+    background-color: var(--surface);
+    color: var(--heading);
+    border: 1px solid var(--line);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+}
+/*Each pill is one technique i tried in that project, smaller than the tech-tag ones so they fit inside a card*/
+.project-type {
+    display: inline-block;
+    align-self: flex-start;/*Stops the pill stretching across the whole card now that the card is a flexbox*/
+    background-color: var(--navy);
+    color: #fff;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+}
+/*makes the project type into a oval shape*/
+.project-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+    color: var(--heading);
+}
+/*Makes the card title bigger and positioned correctly.*/
+.project-card p {
+    color: var(--text-light);
+    margin-bottom: 1.25rem;/*adds spacing below the paragraph*/
+    font-size: 0.95rem;
+}
+
+.project-link {
+    display: inline-block;/*Lets the link behave like a text but allows padding margins and width*/
+    align-self: flex-start;
+    margin-top: auto;/*Pushes the link down to the bottom so every card lines its link up in the same place*/
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;/*Bolds the text*/
+    transition: color 0.3s, transform 0.3s;
+}
+
+.project-link:hover {
+    color: var(--accent-dark);
+    transform: translateX(3px);/*Nudges the arrow to the right when i hover*/
+}
+/*Changes colour when i hover over it*/
+
+/* Project Detail Page */
+.project-detail {
+    max-width: 800px;
+    margin: 0 auto;
+}
+/*Limits the width to 800px and centers it on the screen */
+.project-main-image {
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+/*Limits the main image to 600px width , centers the image , rounds the corners, prevent overflow of the image, and creates a subtle shadow effect.*/
+.project-main-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+/*Makes the image fill its container width (600px) and removes extra spacing below the image*/
+.project-info h2 {
+    font-size: 1.6rem;
+    color: var(--heading);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+}
+/*Makes the text bigger, with spacing ontop and below*/
+.project-info p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-soft);
+    margin-bottom: 1.5rem;
+}
+/*Styles the paragraph text to be bigger , adds sentences spacing. */
+.status-list {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+/*Creates a clean list without bullet points*/
+.status-list li {
+    font-size: 1rem;
+    padding: 0.4rem 0;
+    color: var(--text-soft);
+}
+/*Creates a clean list without any bullet points*/
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+/*For every element with (tech-tag)
+turns the container into a flexbox(layout system that makes it easy to align arrange and space out items.
+allows the items to move onto the next line if there is not enough space
+adds spacing between each point
+adds extra spacing below the whole group.
+*/
+.tech-tag {
+    background-color: var(--navy);
+    color: #fff;
+    padding: 0.45rem 1.1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+/*Makes individual tag styles like 3 ovals with the texts HTML CSS and Javascript*/
+.features-list {
+    margin-left: 1.25rem;/*adds spacing on the left side to move slightly inwards*/
+    margin-bottom: 2rem;/*adds extra space below the sentences */
+}
+
+.features-list li {
+    font-size: 1rem;/*Makes text slightly bigger*/
+    line-height: 1.8;/*increase spacing between sentences*/
+    color: var(--text-soft);
+    margin-bottom: 0.6rem;/*adds space below each item*/
+}
+
+.features-list strong {
+    color: var(--heading);
+}
+/*Different bold colour*/
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;/*Spacing between the two buttons instead of them touching*/
+    margin-top: 3rem;/*adds space to separate it fromm whateevr that is above it*/
+    padding-top: 2rem;/*adds space ontop of the (back to projects button)*/
+    border-top: 1px solid var(--line);/*Adds something like a linebreak for the back to projects button below*/
+}
+
+.back-button {
+    display: inline-block;/*Makes it behave like a text but still allows padding and size control*/
+    background-color: var(--navy);
+    color: #fff;/*Sets text colour to white*/
+    padding: 0.8rem 1.75rem;/*Adds spacing to top/bottom & left/right*/
+    text-decoration: none;/*Removes any underlining ( if its a link)*/
+    border-radius: 6px;/*Rounds the button corner*/
+    font-weight: bold;/*Bolds the text*/
+    transition: background-color 0.3s, transform 0.3s;/*Makes the transition smoother*/
+}
+
+.back-button:hover {
+    background-color: var(--navy-dark);
+    transform: translateY(-2px);
+}
+/*Changes to this colour and lifts a little when i hover over it*/
+
+/* About Me Page */
+.about-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+/*Limits the width to 800px and centers it, same as my project detail page*/
+.about-section {
+    margin-bottom: 3.5rem;
+}
+/*Adds spacing below each section so they dont run into each other*/
+.about-section h2 {
+    font-size: 1.75rem;
+    color: var(--heading);
+    margin-bottom: 1.5rem;/*Adds spacing below the heading*/
+    padding-bottom: 0.6rem;/*Adds a gap between the text and the line underneath it*/
+    border-bottom: 1px solid var(--line);/*Draws a line under each section heading to separate it*/
+}
+
+.about-intro {
+    font-size: 1.05rem;
+    line-height: 1.8;/*Spaces the sentences out so its easier to read*/
+    color: var(--text-soft);
+    margin-bottom: 1rem;
+}
+
+.resume-item {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);/*Adds a dark blue bar on the left of each entry*/
+    border-radius: 8px;/*Rounds the corners*/
+    padding: 1.5rem;/*Adds spacing inside so the text doesnt touch the edges*/
+    margin-bottom: 1.25rem;/*Adds spacing below each entry*/
+    transition: border-left-color 0.3s, box-shadow 0.3s;/*Smoothens out the hover*/
+}
+
+.resume-item:hover {
+    border-left-color: var(--accent);/*The bar on the left turns blue when i hover over the entry*/
+    box-shadow: var(--shadow);/*Adds a light shadow so it lifts off the page a little*/
+}
+
+.resume-item h3 {
+    font-size: 1.2rem;
+    color: var(--heading);
+    margin-bottom: 0.3rem;/*Keeps the title close to the line under it*/
+}
+
+.resume-meta {
+    color: var(--text-light);
+    font-size: 0.9rem;/*Slightly smaller since its only the place and the date*/
+    margin-bottom: 0.8rem;/*Adds spacing before the description*/
+}
+
+.resume-item p:last-child {
+    color: var(--text-soft);
+    margin: 0;/*Removes the leftover spacing at the bottom of the box*/
+}
+
+.skill-group {
+    margin-bottom: 1.5rem;/*Adds spacing between each group of skills*/
+}
+
+.skill-group h3 {
+    font-size: 1rem;
+    text-transform: uppercase;/*Makes the group names read as small labels instead of headings*/
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    margin-bottom: 0.8rem;/*Adds spacing between the group name and its pills*/
+}
+
+.connect-links {
+    display: flex;/*Puts the buttons in a row*/
+    flex-wrap: wrap;/*Lets them drop onto the next line on a small screen*/
+    gap: 1rem;/*Adds spacing between each button*/
+    margin-top: 1.5rem;
+}
+
+.connect-button {
+    display: inline-block;/*Lets me set padding and size on a link*/
+    background-color: var(--navy);
+    color: #fff;
+    padding: 0.8rem 1.75rem;/*Adds spacing inside the button*/
+    text-decoration: none;/*Removes the underline*/
+    border-radius: 6px;/*Rounds the corners*/
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;/*Makes the colour change smooth*/
+}
+
+.connect-button:hover {
+    background-color: var(--navy-dark);/*Goes darker when i hover over it*/
+    transform: translateY(-2px);
+}
+
+/*For the certificates that i dont have a public sharing link for, so i show a small
+picture of the certificate instead. Clicking it opens the full size image in a new tab.
+*/
+.certificate-image {
+    max-width: 300px;/*Keeps it small enough to just recognise, the full size one is a click away*/
+    margin: 1.25rem 0 0;/*Adds spacing above it and removes the spacing a figure normally comes with*/
+}
+
+.certificate-image a {
+    display: block;/*Makes the link wrap the whole picture so anywhere on it is clickable*/
+    border: 1px solid var(--line);/*Adds a light border so the white certificate doesnt blend into the box*/
+    border-radius: 8px;/*Rounds the corners*/
+    overflow: hidden;/*Clips the image to the rounded corners*/
+    background-color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;/*Smoothens out the hover*/
+}
+
+.certificate-image a:hover {
+    transform: translateY(-3px);/*Lifts it up when i hover so people can tell its clickable*/
+    box-shadow: var(--shadow-lifted);/*Adds a shadow while its lifted*/
+}
+
+.certificate-image img {
+    width: 100%;/*Makes the image fill the box width*/
+    height: auto;/*Keeps the image in proportion*/
+    display: block;/*Removes the little gap browsers leave under an image*/
+}
+
+.certificate-image figcaption {
+    font-size: 0.8rem;/*Small text since its only a hint*/
+    color: var(--text-light);
+    margin-top: 0.5rem;/*Adds a little space between the picture and the hint*/
+}
+
+.resume-item .features-list {
+    margin-bottom: 0;/*Removes the big gap the features list normally leaves at the bottom of the box*/
+}
+
+.resume-item .features-list li:last-child {
+    margin-bottom: 0;/*Stops the last bullet point from adding extra space inside the box*/
+}
+
+/*Flipcards for index*/
+.skills {
+    display: flex; /*Creates and lines up the skill cards horizontally*/
+    flex-wrap: wrap;/*Lets the cards drop onto the next line instead of squashing*/
+    justify-content: center;/*Centers the skill cards horizontally*/
+    gap: 1.25rem;/*leaves spacing between each item.*/
+    margin: 3rem 0 0;/*Adds some vertical spacing above the skill cards*/
+}
+
+.flip-card {
+    background: transparent;/*Makes the background of the card transparent so that only the content is visible*/
+    width: 200px; /*Sets a fixed width (200px) for the flip card*/
+    height: 150px; /*Sets a fixed height (150px) for the flip card*/
+    perspective: 1000px; /* Enables 3D effect */
+}
+
+.flip-card-inner {
+    position: relative;/*Allows the front and back of the card to overlap correctly.*/
+    width: 100%;/*makes the inner area fill up the entire card's width*/
+    height: 100%;/*Makes the inner area fill up the entire card's height*/
+    text-align: center;/*Centers the text horizontally within the card*/
+    transition: transform 0.6s;/*Makes the animation smooth and last 0.6 seconds*/
+    transform-style: preserve-3d;/*keeps the content in 3d so both sides look real during the flip.*/
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);/*rotate 180 when mouse is hovering over the card.*/
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;/*Positions the front and back sides of the card on top of each other.*/
+    width: 100%;/*Makes both sides fill the entire card's width*/
+    height: 100%;/*Makes both sides fill the entire card's height*/
+    border-radius: var(--radius);/*Rounds the corners of both sides*/
+    backface-visibility: hidden;/*Hides the back side when it's not facing the viewer*/
+    display: flex;/*Uses flexbox to center content both horizontally and vertically*/
+    justify-content: center;/*Centers content horizontally*/
+    align-items: center;/*Centers content vertically*/
+    padding: 15px;/*Adds padding inside the card*/
+    color: #fff;/*Sets text color to white*/
+    font-weight: bold;
+    box-shadow: var(--shadow);
+}
+
+/* Front side */
+.flip-card-front {
+    background: var(--hero-gradient);/*makes a diagonal linear background*/
+    font-size: 1.05rem;
+}
+
+/* Back side */
+.flip-card-back {
+    background: #1b2838;
+    transform: rotateY(180deg);/*Rotates the back side 180 degrees to align with the front side during the flip*/
+    font-size: 0.85rem;
+    font-weight: normal;/*The list of skills reads better not bolded*/
+    line-height: 1.5;
+}
+
+/*For hero section in home page*/
+/*The heading is only as wide as its own text (fit-content), which lets me reveal it
+with a percentage without ever having to measure how many letters there are.
+The span is the text getting uncovered and the ::after is the cursor sliding along.
+*/
+.typewriter {
+    width: fit-content;/*The box hugs the text exactly, whatever font or wording i use*/
+    margin: 0 auto;/*Centers the heading*/
+    position: relative;/*So the cursor below can be positioned against this box*/
+    white-space: nowrap;/*Keeps the heading on one line*/
+}
+
+.typewriter span {
+    display: block;
+    clip-path: inset(0 100% 0 0);/*Starts completely covered up from the right hand side*/
+    animation: typing 2.5s steps(22, end) forwards;
+}
+
+/* Makes the text appear letter by letter */
+@keyframes typing {/*Defines an animation (typing)*/
+    to { clip-path: inset(0 0 0 0); }/*Uncovers the text from left to right*/
+}
+
+/*The cursor. It is a 2px line that starts at the left of the heading and travels
+to the right edge in step with the text being uncovered.
+*/
+.typewriter::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-right: 2px solid #fff;
+    animation: caret 2.5s steps(22, end) forwards, blink 0.75s step-end infinite;
+}
+
+@keyframes caret {
+    to { left: 100%; }/*100% here is the width of the heading itself, so it stops on the last letter*/
+}
+
+/* Makes the cursor blink */
+@keyframes blink { /*Defines another animation called blinking when it is typing*/
+    from, to { border-color: transparent } /*Sets the cursor invisible at the start and end of the blinking animation*/
+    50% { border-color: #fff; } /*Halfway through the cursor would become visible (white) creating a blinking effect.*/
+}
+
+/*If someone has turned down animations on their device, just show the heading straight away*/
+@media (prefers-reduced-motion: reduce) {
+    .typewriter span {
+        clip-path: none;/*shows the full heading with no typing*/
+        animation: none;
+    }
+
+    .typewriter::after {
+        display: none;/*hides the cursor since there is nothing being typed*/
+    }
+
+    * {
+        animation-duration: 0.01ms !important;/*Turns off every other animation on the site too*/
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/*For The rotating quote feature in my home page.
+It lives inside the hero section now, sitting under the button with a thin
+line above it, instead of being its own separate box below the hero.
+*/
+.hero .motto {
+    font-style: italic; /*Slants the text to look more like a quote*/
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.7);/*Faded white so it sits quietly behind the heading and button*/
+    max-width: 400px;/*Keeps the quote narrow so it stays centered under the button*/
+    margin: 3rem auto 0;/*Pushes it away from the button and centers it*/
+    padding-top: 2rem;/*Leaves a gap between the line and the words*/
+    border-top: 1px solid rgba(255, 255, 255, 0.2);/*A faint divider line so the quote reads as its own thing*/
+}
+
+/* Back To Top Button */
+.back-to-top {
+    position: fixed;/*Stays in the same spot on screen while the page scrolls*/
+    bottom: 2rem;
+    right: 2rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;/*Makes it a circle*/
+    border: none;
+    background-color: var(--navy);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-lifted);
+    opacity: 0;/*Starts invisible*/
+    visibility: hidden;/*And out of the way so it cant be clicked while hidden*/
+    transition: opacity 0.3s, visibility 0.3s, background-color 0.3s, transform 0.3s;
+    z-index: 90;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;/*The javascript adds is-visible once i scroll 400px down*/
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: var(--navy-dark);
+    transform: translateY(-3px);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Copy Email Button */
+.copy-email {
+    border: none;
+    font-family: inherit;/*Buttons dont use the page font unless i tell them to*/
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.copy-email.is-copied {
+    background-color: #27ae60;/*Goes green for a second so i can tell it worked*/
+}
+
+/* Certificate Lightbox */
+.lightbox {
+    position: fixed;/*Covers the whole screen no matter where i have scrolled to*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 15, 22, 0.9);/*Dark see through layer over the page*/
+    display: flex;
+    align-items: center;/*Centers the picture up and down*/
+    justify-content: center;/*Centers the picture left and right*/
+    padding: 2rem;
+    z-index: 200;/*Sits above everything including my header*/
+}
+
+.lightbox[hidden] {
+    display: none;/*hidden on its own doesnt work once i set display flex, so i say it again here*/
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;/*Keeps the whole certificate on screen however big the window is*/
+    border-radius: 8px;
+    box-shadow: var(--shadow-lifted);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: none;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.lightbox-close:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.lightbox-close:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.no-scroll {
+    overflow: hidden;/*Stops the page behind the lightbox from scrolling while its open*/
+}
+
+.is-hidden {
+    display: none;/*The javascript adds this class to the cards that dont match the filter*/
+}
+/*This one has to sit down here near the bottom. My project-card rule sets
+display: flex and both rules are worth the same, so whichever comes last wins.
+If i put this above project-card the hidden cards would just stay on screen.
+*/
+
+/* Responsive Design */
+@media (max-width: 768px) { /*this style will apply for the pages under 768px*/
+    .hero {
+        padding: 5rem 1.5rem 3.5rem;
+    }
+    /*Less padding so the hero doesnt take up the whole phone screen*/
+    .hero h1 {
+        font-size: 2rem;
+    }
+    /*Makes the hero header smaller for small screens*/
+    .hero p {
+        font-size: 1.1rem;
+    }
+    /*shrinks the paragraph for readability on mobile*/
+    .page-hero {
+        padding: 4.5rem 1.5rem 2.5rem;
+    }
+
+    .page-hero h1 {
+        font-size: 1.8rem;
+    }
+    /*Ensures that the headings in the page of the hero sectiion also scale down*/
+    main {
+        padding: 2.5rem 1.5rem 3rem;
+    }
+    /*Tightens the spacing around the content on a phone*/
+    nav {
+        padding: 0 1.25rem;
+    }
+
+    nav ul {
+        gap: 1.25rem;
+    }
+    /*Decreases the spacing between navigation items on smaller devices*/
+    nav ul a {
+        font-size: 0.9rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    /*changes the project grid to one column so that each project will take the full width, displays the projects one below another.*/
+    .connect-links .connect-button {
+        flex: 1;/*Makes the connect buttons share the row evenly instead of bunching up*/
+        text-align: center;
+    }
+
+    .nav-right {
+        gap: 1rem;/*Tightens the gap between the menu and the dark mode button*/
+    }
+
+    .back-to-top {
+        bottom: 1rem;
+        right: 1rem;
+        width: 42px;
+        height: 42px;
+    }
+    /*Moves the back to top button closer to the corner so it covers less of the page*/
+}
+
+@media (max-width: 420px) { /*For the really narrow phones*/
+    nav ul {
+        gap: 0.9rem;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+    }
+    /*Shrinks the logo and the gaps so the nav still fits on one line*/
+}
