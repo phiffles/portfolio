@@ -106,16 +106,28 @@
                 </div>
             </div>
 
-            <!-- Project 4 - Pending -->
-            <div class="project-card pending" data-category="other">
-                <div class="project-image">
-                    <img src="./WorkInProgress.png" alt="Web App Project">
-                    <div class="pending-badge">Pending Updates</div>
-                </div>
+            <!-- Project 4 - Group Capstone -->
+            <div class="project-card" data-category="web cv">
+                <div class="project-banner">Age-Invariant Face Verification</div>
                 <div class="project-content">
-                    <span class="project-type">Work Project</span>
-                    <h3>Pending Updates</h3>
-                    <p>Pending Updates</p>
+                    <span class="project-type">Group Capstone</span>
+                    <h3>Age-Invariant Facial Recognition and Legacy Identity Verification Engine</h3>
+                    <p>My group capstone at ITE College Central. A web app that takes a photo of someone's face, ages
+                        it forward, and then checks it against a live camera capture to work out if it is the same
+                        person. Flask on the back end, plain JavaScript on the front, and SQLite for storage. I owned
+                        the live capture module, which runs real time face quality checks on MediaPipe landmark output
+                        before it lets you take the shot. We used SAM for the age progression and InsightFace ArcFace
+                        for the verification, with a similarity threshold you can tune and an admin dashboard for the
+                        cases it flags. The whole thing runs offline on one consumer GPU with no external API calls at
+                        any point.</p>
+                    <div class="project-techs">
+                        <span class="project-tech">Python</span>
+                        <span class="project-tech">Flask</span>
+                        <span class="project-tech">SQLite</span>
+                        <span class="project-tech">MediaPipe</span>
+                        <span class="project-tech">InsightFace ArcFace</span>
+                        <span class="project-tech">SAM</span>
+                    </div>
                 </div>
             </div>
         </div>

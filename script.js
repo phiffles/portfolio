@@ -139,7 +139,8 @@ if (filterButtons.length > 0) {
             button.classList.add("active"); //then highlights only the one i clicked
 
             projectCards.forEach((card) => { //now go through every project card
-                const show = filter === "all" || card.dataset.category === filter; //show it if i picked All, or if the card matches
+                const categories = (card.dataset.category || "").split(" "); //a card can belong to more than one, like my capstone which is web and computer vision
+                const show = filter === "all" || categories.includes(filter); //show it if i picked All, or if this card is in that category
                 card.classList.toggle("is-hidden", !show); //adding is-hidden is what makes it disappear
             });
         });
